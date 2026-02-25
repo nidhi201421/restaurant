@@ -1,0 +1,21 @@
+{% extends 'backend/components/base.html' %}
+
+{% load static %}
+
+{% block content %}
+<div class="card p-4">
+    <h3>{{ about.welcome_word }}</h3>
+    <p>{{ about.list1 }}</p>
+    <p>{{ about.list2 }}</p>
+    <p>{{ about.list3 }}</p>
+    <p>{{ about.description }}</p>
+
+    {% if about.about_image %}
+        <img src="{{ about.about_image.url }}" class="img-fluid mt-3">
+    {% endif %}
+
+    <p>Status: {{ about.is_active }}</p>
+
+    <a href="{% url 'dash_about' %}" class="btn btn-secondary">Back</a>
+</div>
+{% endblock %}

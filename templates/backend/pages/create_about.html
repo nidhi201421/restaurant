@@ -1,0 +1,65 @@
+{% extends 'backend/components/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Create About</h4>
+                </div>
+
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Welcome Word</label>
+                            <input type="text" name="welcome_word" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">List 1</label>
+                            <input type="text" name="list1" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">List 2</label>
+                            <input type="text" name="list2" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">List 3</label>
+                            <input type="text" name="list3" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="about_description" rows="3" class="form-control" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Image</label>
+                            <input type="file" name="about_image" class="form-control">
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success">
+                                Save
+                            </button>
+                            <a href="{% url 'dash_about' %}" class="btn btn-secondary">
+                                Cancel
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

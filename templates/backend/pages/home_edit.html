@@ -1,0 +1,70 @@
+{% extends 'backend/components/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Edit Home Section</h5>
+                </div>
+
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Title</label>
+                            <textarea name="title" rows="3"
+                                      class="form-control"
+                                      placeholder="Home Title">{{ home.title }}</textarea>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Home Description</label>
+                            <textarea name="descriptions" rows="3"
+                                      class="form-control"
+                                      placeholder="Home description">{{ home.descriptions }}</textarea>
+                        </div>
+
+                        <!-- Home Image -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Home Image</label>
+                            <input type="file" name="home_image" class="form-control">
+                            {% if home.home_image %}
+                                <small class="text-muted d-block mt-1">
+                                    Current image will remain if not changed
+                                </small>
+                            {% endif %}
+                        </div>
+
+                        <!-- Status -->
+                        <div class="form-check mb-3">
+                            <input type="checkbox" name="is_active" class="form-check-input" id="isActive"
+                                   {% if home.is_active %}checked{% endif %}>
+                            <label class="form-check-label" for="isActive">Active</label>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="feather-save me-1"></i> Update
+                            </button>
+                            <a href="{% url 'dash_home' %}" class="btn btn-outline-secondary w-100">
+                                Cancel
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

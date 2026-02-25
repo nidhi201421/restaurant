@@ -1,0 +1,21 @@
+{% load static %} 
+<h3 class="mt-5">{{ title }}</h3> 
+<div class="row"> 
+  {% for item in items %} 
+  <div class="col-md-4 mb-4"> 
+    <div class="card h-100 text-center"> 
+      <div class="menu-img-wrapper">
+  <img src="{{ item.image.url }}" alt="{{ item.title }}">
+</div>
+ 
+      <div class="card-body d-flex flex-column justify-content-center"> 
+        <h5 class="card-title">{{ item.title }}</h5> 
+        <p class="card-text">{{ item.description }}</p> 
+        <strong>Rs {{ item.price }}</strong> 
+      </div> 
+    </div> 
+  </div> 
+  {% empty %} 
+  <p>No items available.</p> 
+  {% endfor %} 
+</div> 

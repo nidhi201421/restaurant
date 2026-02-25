@@ -1,0 +1,19 @@
+{% extends 'backend/components/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="card p-4">
+    <h3>{{ menu.get_category_display }}</h3>
+    <h3>{{ menu.title }}</h3>
+    <p>{{ menu.description }}</p>
+    <p>Rs. {{ menu.price }}</p>
+
+    {% if menu.image %}
+        <img src="{{ menu.image.url }}" class="img-fluid mt-3">
+    {% endif %}
+
+    <a href="{% url 'dash_menu' %}" class="btn btn-secondary">Back</a>
+</div>
+{% endblock %}

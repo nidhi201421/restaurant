@@ -1,0 +1,34 @@
+.menu-img-wrapper {
+  width: 100%;
+  height: 250px;   /* fixed equal height */
+  overflow: hidden;
+}
+
+.menu-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mobile navbar fix */
+@media (max-width: 991px) {
+
+  /* make navbar a reference point */
+  .navbar {
+    position: relative;
+  }
+
+  /* make menu float instead of pushing page */
+  .navbar-collapse {
+    position: absolute !important;
+    top: 100%;
+    left: 0;
+    width: 100%;
+
+    background-color: #212529; /* same as bg-dark */
+    z-index: 1050;
+
+    max-height: calc(100vh - 56px); /* screen height */
+    overflow-y: auto;
+  }
+}

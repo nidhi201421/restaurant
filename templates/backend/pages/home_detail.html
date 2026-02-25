@@ -1,0 +1,18 @@
+{% extends 'backend/components/base.html' %}
+
+{% load static %}
+
+{% block content %}
+<div class="card p-4">
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.descriptions }}</p>
+
+    {% if item.home_image %}
+        <img src="{{ item.home_image.url }}" class="img-fluid mt-3">
+    {% endif %}
+
+    <p>Status: {{ item.is_active }}</p>
+
+    <a href="{% url 'dash_home' %}" class="btn btn-secondary">Back</a>
+</div>
+{% endblock %}

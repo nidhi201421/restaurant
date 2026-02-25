@@ -1,0 +1,80 @@
+{% extends 'backend/components/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Edit Menu Item</h5>
+                </div>
+
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Category -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Category</label>
+                            <select name="category" class="form-select">
+                                <option value="starters" {% if menu.category == 'starters' %}selected{% endif %}>Starters</option>
+                                <option value="breakfast" {% if menu.category == 'breakfast' %}selected{% endif %}>Breakfast</option>
+                                <option value="lunch" {% if menu.category == 'lunch' %}selected{% endif %}>Lunch</option>
+                                <option value="dinner" {% if menu.category == 'dinner' %}selected{% endif %}>Dinner</option>
+                            </select>
+                        </div>
+
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Title</label>
+                            <input type="text" name="title" value="{{ menu.title }}"
+                                   class="form-control" placeholder="Menu title">
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Description</label>
+                            <textarea name="description" rows="3"
+                                      class="form-control"
+                                      placeholder="Menu description">{{ menu.description }}</textarea>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Price (Rs.)</label>
+                            <input type="number" name="price" value="{{ menu.price }}"
+                                   class="form-control" placeholder="Enter price">
+                        </div>
+
+                        <!-- Image -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Food Image</label>
+                            <input type="file" name="image" class="form-control">
+                            {% if menu.image %}
+                                <small class="text-muted d-block mt-1">
+                                    Current image will remain if not changed
+                                </small>
+                            {% endif %}
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="feather-save me-1"></i> Update
+                            </button>
+                            <a href="{% url 'dash_menu' %}" class="btn btn-outline-secondary w-100">
+                                Cancel
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
